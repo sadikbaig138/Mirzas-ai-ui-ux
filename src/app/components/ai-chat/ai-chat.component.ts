@@ -43,7 +43,7 @@ export class AiChatComponent {
     // Simulate initialization delay
     setTimeout(() => {
       this.isInitializing = false;
-    }, 5000); // Adjust the delay as needed
+    }, 3000); // Adjust the delay as needed
   }
 
   constructor(private readonly aiService: AiChatService) {
