@@ -220,6 +220,13 @@ export class AuthModalComponent implements OnInit, OnDestroy {
           //return;
         //}
 
+        if(response.success === false){
+          this.isLoading = false;
+         // this.errorMessage = response.message || 'Unable to send OTP.';
+          this.showNotification('error',response.message,'Please try again.'); 
+         return;
+        }
+
         this.otpSent = true;
         this.otp = '';
         this.verificationToken = '';
