@@ -11,6 +11,12 @@ export interface ChatResponse {
   answer: string;
 }
 
+export interface ChatRequest {
+  chat: string;
+  userId: string;
+  conversationId: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class AiChatService {
   private readonly apiUrl = 'http://localhost:8080/chatApi/prompt';
@@ -24,6 +30,16 @@ export class AiChatService {
       params: {
         chat: message
       },
+      responseType: 'text'
+    }
+  );
+}
+
+sendMessageWithPost(message: any): Observable<string> {
+  return this.http.post(
+    'http://localhost:8080/chatApi/promptWithChat',
+    message,
+    {
       responseType: 'text'
     }
   );
